@@ -4,7 +4,7 @@ include::locale/attributes-de.adoc[]
 
 '''''
 
-In unserem Beispiel erstellen wir eine Blog Anwendung. Bevor wir mit dem
+In unserem Beispiel erstellen wir eine Blog-Anwendung. Bevor wir mit dem
 Aufbau der Funktionalität dieses Teils Ihrer Website beginnen, erstellen
 wir eine neue Django-App namens `+blog+`:
 
