@@ -1,0 +1,85 @@
+=== Start Django
+include::locale/attributes-de.adoc[]
+:imagesdir: images/
+
+'''''
+
+Eine Django-Webanwendung setzt sich aus einem Projekt und Anwendungen
+zusammen. Ein Django-Projekt enthält einige Konfigurationen, die für die
+Webanwendung als Ganzes gelten, z. B. Projekteinstellungen, URLs,
+gemeinsame Vorlagen und statische Dateien. Jede Django-Anwendung kann
+ihre eigenen URLs sowie ihre eigenen HTML-Vorlagen und statischen
+Dateien wie JavaScript und CSS haben.
+
+Um das Django-Projekt zu erstellen, müssen wir sicherstellen, dass wir
+uns im Verzeichnis `+my_app+` befinden und die virtuelle Umgebung
+aktiviert ist. Anschliessend erstellen wir das Projekt mit:
+
+[source,language-sh]
+----
+django-admin startproject my_app .
+----
+
+Wichtig an dieser Stelle ist auch der Punkt (`+.+`) am Ende der Zeile.
+Das Programm
+https://docs.djangoproject.com/en/4.2/ref/django-admin/[django-admin]
+wird uns während dem ganzen Kurs begleiten. Nach der Eingabe dieses
+Befehls sieht unsere Projektstruktur wie folgt aus (_Einträge des
+Verzeichnisses `+venv+` sind nicht aufgeführt_):
+
+[source,language-text]
+----
+.
+├── manage.py
+├── my_app
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── requirements.txt
+└── venv/
+----
+
+Wichtig: Alle erstellten Dateien werden durch unsere Anwendung benötigt
+und müssen dementsprechend auch durch Git verwaltet werden.
+
+Sobald obige Dateistruktur eingerichtet ist, können wir den
+Django-Entwicklungsserver starten und überprüfen, ob die Einrichtung
+erfolgreich war. Führe in der Konsole den folgenden Befehl aus:
+
+[source,language-sh]
+----
+python manage.py runserver
+----
+
+In einem Browser können wir die Ausgabe des Servers überprüfen:
+http://127.0.0.1:8000/
+
+.Standardseite von Django
+image::default-djano-screen.png[width=80%]
+
+
+Was wir aktuell noch vernachlässigt haben, sind die folgenden
+Fehlermeldungen:
+
+[source,language-text]
+----
+You have 18 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
+Run 'python manage.py migrate' to apply them.
+----
+
+Migrationen im Sinne von Django sind Änderungen der Datenbankobjekte, welche seit der letzten Erstellung der Modelle ausstehend sind.
+Da wir diese noch nie durchgeführt haben, ist dies nun der Zeitpunkt:
+
+[source,language-sh]
+----
+python manage.py migrate
+----
+
+Nach der Durchführung dieses Befehls stellen wir fest, dass Django eine Reihe von Objekte erstellt hat,
+welche in der Standarddatenbank https://www.sqlite.org/index.html[SQLite] gespeichert sind.
+Keine Angst, wir werden diese Datenbank zu einem späteren Zeitpunkt durch https://www.postgresql.org/[PostgreSQL] ablösen.
+
+.Default Objekte (Tabellen) von Django
+image::default-objekte.png[width=30%]

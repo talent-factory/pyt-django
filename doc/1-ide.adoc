@@ -1,0 +1,61 @@
+=== Entwicklungsumgebung
+include::locale/attributes-de.adoc[]
+:imagesdir: images/
+
+'''''
+
+Bei der folgenden Entwicklungsumgebung gehen wir davon aus, dass
+https://www.python.org/[Python v3.x] bereits installiert ist und die
+Variable PATH entsprechend konfiguriert ist.
+
+In den folgenden Abschnitten werden wir Schritt für Schritt die Umgebung
+auf der Kommandozeile konfigurieren. Selbstverständlich ist es auch
+möglich, diese Schritte mit einer IDE zu vereinfachen.
+
+Immer wenn wir ein neues Webentwicklungsprojekt beginnen, ist es eine
+gute Idee, zuerst Ihre Entwicklungsumgebung einzurichten. Lege ein neues
+Verzeichnis für das Projekt bewege dich anschliessend in dieses
+Verzeichnis.
+
+[source,language-sh]
+----
+mkdir my-project && cd my-project
+----
+
+Sobald du dich sich im Verzeichnis `+my-project+` befindest, ist es eine
+gute Idee, eine virtuelle Umgebung zu erstellen, um Abhängigkeiten zu
+verwalten.
+
+[source,language-shell]
+----
+python -m venv venv        # Erstellen der virtuellen Umgebung
+source venv/bin/activate   # Laden/Aktivieren der erstellen Umgebung
+----
+
+Nach diesen Schritten installieren wir die notwendigen Module direkt vom
+https://pypi.org/project/Django/[Python Package Index].
+
+[source,language-sh]
+----
+pip install Django
+pip freeze > requirements.txt
+----
+
+Anforderungsdateien dienen als Liste von Elementen, die von pip
+installiert werden sollen, wenn
+https://pip.pypa.io/en/stable/cli/pip_install/#pip-install[pip install]
+verwendet wird. Dateien, die dieses Format verwenden, werden oft als
+`+requirements.txt+` bezeichnet, obwohl dieser Name das keine
+Voraussetzung ist.
+
+Unsere Umgebung ist somit bereit für die Entwicklung eine Django
+Anwendung - Halt, wir haben noch vergessen `+Git+` als
+Versionsverwaltung zu definieren..
+
+[source,language-sh]
+----
+git init
+echo "venv/" > .gitignore
+git add .gitignore requirements.txt
+git commit -m "Project Setup"
+----

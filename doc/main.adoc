@@ -1,0 +1,18 @@
+= Django Tutorial
+:doctype: book
+Daniel Senften <daniel.senften@talent-factory.ch>
+include::locale/attributes-de.adoc[]
+:toc: left
+:sectnums:
+:quick-uri: https://docs.asciidoctor.org/asciidoc/latest/syntax-quick-reference/
+
+Dieses Dokument wurde mit dem System {quick-uri}[AsciiDoc] erstellt.
+
+Mit diesem Tutorial erstellen wir eine einfache Webanwendung mithilfe
+von Python und dem Framework https://www.djangoproject.com/[Django].
+
+// Hinzufügen aller Dokumente
+include::1-ide.adoc[]
+include::2-start-django.adoc[]
+include::3-blog.adoc[]
+

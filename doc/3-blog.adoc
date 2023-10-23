@@ -1,0 +1,14 @@
+=== Blog Anwendung
+include::locale/attributes-de.adoc[]
+:imagesdir: images/
+
+'''''
+
+In unserem Beispiel erstellen wir eine Blog Anwendung. Bevor wir mit dem
+Aufbau der Funktionalität dieses Teils Ihrer Website beginnen, erstellen
+wir eine neue Django-App namens `+blog+`:
+
+[source,language-sh]
+----
+python manage.py startapp blog
+----
