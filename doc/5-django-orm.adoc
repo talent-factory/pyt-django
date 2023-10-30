@@ -1,0 +1,32 @@
+=== Django ORM und Abfragen
+include::locale/attributes-de.adoc[]
+:imagesdir: images/
+
+
+==== QuerySets
+
+Ein QuerySet ist im Grunde genommen eine Liste von Objekten eines bestimmten Modells.
+Mit QuerySets können wir die Daten aus der Datenbank lesen, filtern und ordnen.
+
+Mit der interaktiven Shell können wir dies gleich ausprobieren:
+
+[,shell]
+----
+python manage.py shell
+----
+
+Um auf unsere `Post` Klasse zugreiffen zu können müssen wir diese durch die
+entsprechende `import` Anweisung sichtbar machen.
+
+Um alle `Post` Objekte der Datenbank anzuschauen verwenden wir somit:
+
+[,shell]
+----
+(InteractiveConsole)
+>>> from blog.models import Post
+>>> Post.objects.all()
+<QuerySet [<Post: Mein Titel>]>
+>>>
+----
+
+

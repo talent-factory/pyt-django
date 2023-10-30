@@ -1,0 +1,4 @@
+=== Djano Admin
+include::locale/attributes-de.adoc[]
+:imagesdir: images/
+

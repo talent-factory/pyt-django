@@ -8,7 +8,71 @@ In unserem Beispiel erstellen wir eine Blog-Anwendung. Bevor wir mit dem
 Aufbau der Funktionalität dieses Teils Ihrer Website beginnen, erstellen
 wir eine neue Django-App namens `+blog+`:
 
-[source,language-sh]
+[source,sh]
 ----
 python manage.py startapp blog
 ----
+
+Durch diesen Befehl wird uns eine neue Teilstruktur in unserem Projekt erstellt,
+welche folgende Verzeichnisse und Dateien beinhaltet.
+
+[source,text]
+----
+blog
+├── migrations
+│   └── __init__.py
+├── __init__.py
+├── admin.py
+├── apps.py
+├── models.py
+├── tests.py
+└── views.py
+----
+
+In den folgenden Abschnitten werden wir näher auf die einzelnen Dateien und deren
+Inhalt eingehen. Doch zuerst müssen dir der Django-Umgebung mitteilen, dass wir eine
+neue App erstellt haben.
+
+Hierzu tragen wir die neue App in der Datei `settings.py` ein:
+
+[source, python]
+----
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    # Add my apps here.
+    'blog'
+]
+----
+
+
+==== Erstellen eines Blogpost-Modells
+
+Ein Modell in Django ist eine Klasse, welche die einzelnen Eigenschaften (und Methoden)
+einer Datenbanktabelle beinhaltet.
+
+Durch die folgende Datei definieren wir unsere Klasse `Post`, welche die Einträge
+unserer _Blogposts_ beinhalten wird.
+
+./blog/models.py
+[source,python]
+----
+include::../blog/models.py[]
+----
+
+Die Existenz unseres neues Modell müssen wir nun noch Djano und der verwendeten Datenbak mitteilen.
+Hierzu verwenden wir die beiden folgenden Befehlszeilen, welche wie immer, im Hauptverzeichnis
+unseres Projektes ausgeführt werden.
+
+[source,shell]
+----
+python manage.py makemigrations blog
+python manage.py migrate
+----
+
+Hurra! Unser Post-Modell ist jetzt in unserer Datenbank!
