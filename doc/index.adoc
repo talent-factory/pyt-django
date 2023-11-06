@@ -15,4 +15,5 @@ von Python und dem Framework https://www.djangoproject.com/[Django].
 include::1-ide.adoc[]
 include::2-start-django.adoc[]
 include::3-blog.adoc[]
-
+include::4-django-admin.adoc[]
+include::5-django-orm.adoc[]
