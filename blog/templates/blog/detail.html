@@ -6,7 +6,7 @@
 
 {% block page_content %}
     <small>
-        {{ post.created_on.date }} | Categories:
+        {{ post.created_at.date }} | Categories:
         {% for category in post.categories.all %}
             <a href="{% url 'blog_category' category.name %}">
                 {{ category.name }}
