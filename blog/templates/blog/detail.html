@@ -1,10 +1,11 @@
 <!--  blog/templates/blog/detail.html -->
+{% extends 'base.html' %}
 
-{% block page_title %}
-    <h2>{{ post.title }}</h2>
-{% endblock page_title %}
+{% block title %}
+    <h3>{{ post.title }}</h3>
+{% endblock title %}
 
-{% block page_content %}
+{% block content %}
     <small>
         {{ post.created_at.date }} | Categories:
         {% for category in post.categories.all %}
@@ -14,4 +15,4 @@
         {% endfor %}
     </small>
     <p>{{ post.body | linebreaks }}</p>
-{% endblock page_content %}
+{% endblock content %}

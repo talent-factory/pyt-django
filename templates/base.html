@@ -1,4 +1,5 @@
 {% load bootstrap4 %}
+{% load static %}
 
 <!doctype html>
 <html lang="de">
@@ -9,7 +10,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-    <title>My Django Application</title>
+    <title>My Blog Post Application</title>
 
     <!-- Bootstrap JS -->
     {% bootstrap_javascript jquery='full' %}
@@ -17,8 +18,9 @@
     <!-- Bootstrap CSS -->
     {% bootstrap_css %}
 
-    {% block head %}
+    {% block title %}
+    {% endblock title %}
 
-    {% endblock %}
-
+    {% block content %}
+    {% endblock content %}
 </head>
