@@ -7,5 +7,5 @@
 // IMPORTANT: Do not include any blank lines in the translation file.
 //
 // NOTE: Please wrap the listing-caption and preface-title entries in a preprocessor conditional directive.
-// These attributes should only be updated if set explicitly by the user.
+// These attributes should only be updated if set explicitly by the accounts.
 ifdef::lang[include::locale/attributes-{lang}.adoc[]]
