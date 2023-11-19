@@ -1,0 +1,132 @@
+=== Registrierung
+include::locale/attributes-de.adoc[]
+:imagesdir: images/
+
+Wir wollen unsere Anwendung, oder zumindest Teile davon,
+schützen, indem diese Bereiche auschliesslich durch angemeldete
+Benutzern erreichbar sind. Doch zuvor müssen sich diese Benutzer natürlich
+registrieren.
+
+Einzelne Teile VIEW's können sehr einfach durch den Dekorator `@login_required`
+wie in folgendem Beispiel geschützt werden:
+
+[source,python]
+----
+@login_required
+def protected_view(request):
+    # Diese Ansicht ist nur für angemeldete Benutzer zugänglich
+    return render(request, 'protected_page.html')
+----
+
+Hierzu erstellen wir in unserem Beispiel eine neue App.html
+
+[source,shell]
+----
+./manage.py startapp accounts
+----
+
+
+==== Erstellen von Benutzerregistrierungs- und Anmeldeformularen
+
+Für die Benutzerregistrierung und die Anmeldung benötgen wir ein
+eigenes Formular, welches wir zu einem späteren Zeitpunkt beliebig
+anpassen können.
+
+Hier eine einfache Version:
+
+.accounts/forms.py
+[source,python]
+----
+from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+
+
+class SignUpForm(UserCreationForm):
+    email = forms.EmailField(max_length=254, help_text='Eine gültige E-Mail-Adresse ist erforderlich')
+
+    class Meta:
+        model = User
+        fields = ('username', 'first_name', 'last_name', 'email', 'password1', 'password2',)
+
+
+class LoginForm(forms.Form):
+    username = forms.CharField()
+    password = forms.CharField(widget=forms.PasswordInput)
+----
+
+Zur Verwendung dieser neuen Formulare benötigen wir noch die entsprechenden
+Erweiterungen in den Dateien `my_app/urls` und `accounts/urls.py`.
+
+.my_app/urls.py
+[source,python]
+----
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('blog.urls')),
+    path('accounts/', include('accounts.urls')),
+]
+----
+
+./accounts/urls.py
+[source,python]
+----
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('register/', views.register, name='register'),
+    path('login/', views.user_login, name='login'),
+    path('logout/', views.user_logout, name='logout'),
+]
+----
+
+Anschliessend schreiben wir noch die Funktionen für unsere VIEW's.
+
+.accounts/views.py
+[source,python]
+----
+from django.contrib.auth import authenticate, login, logout
+from django.shortcuts import render, redirect
+
+from .forms import SignUpForm, LoginForm
+
+
+def register(request):
+    if request.method == 'POST':
+        form = SignUpForm(request.POST)
+        if form.is_valid():
+            form.save()
+            username = form.cleaned_data.get('username')
+            raw_password = form.cleaned_data.get('password1')
+            user = authenticate(username=username, password=raw_password)
+            login(request, user)
+            return redirect('blog_index')
+    else:
+        form = SignUpForm()
+    return render(request, 'accounts/register.html', {'form': form})
+
+
+def user_login(request):
+    if request.method == 'POST':
+        form = LoginForm(request.POST)
+        username = request.POST['username']
+        password = request.POST['password']
+        user = authenticate(username=username, password=password)
+        if user is not None:
+            login(request, user)
+            return redirect('blog_index')
+        else:
+            return render(request, 'accounts/login.html', {'form': form, 'error': 'Falscher Benutzername oder Passwort'})
+    else:
+        form = LoginForm()
+        return render(request, 'accounts/login.html', {'form': form})
+
+
+def user_logout(request):
+    logout(request)
+    return redirect('login')
+----

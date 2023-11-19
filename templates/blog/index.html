@@ -12,9 +12,7 @@
             <small>
                 {{ post.created_at.date }} | Categories:
                 {% for category in post.categories.all %}
-                    <a href="{% url 'blog_category' category.name %}">
-                        {{ category.name }}
-                    </a>
+                    <a href="{% url 'blog_category' category.name %}">{{ category.name }}</a>
                 {% endfor %}
             </small>
             <p>{{ post.body | slice:":400" }}...</p>
