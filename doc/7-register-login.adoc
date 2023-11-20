@@ -18,7 +18,14 @@ def protected_view(request):
     return render(request, 'protected_page.html')
 ----
 
-Hierzu erstellen wir in unserem Beispiel eine neue App.html
+Falls der Benutzer nicht angemeldet ist, dann erscheint automatisch der folgende
+Login-Bildschirm. Abhängig von seinen Rechten (z.B. `superuser`) können anschliessend
+weitere Menupositionen (hier das _Admin Dashboard) aktiviert werden.
+
+.Login Bildschirm
+image::login.png[width=80%]
+
+Für diese Umsetzung erstellen wir in unserem Beispiel eine neue App mit:
 
 [source,shell]
 ----
@@ -66,7 +73,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('blog.urls')),
+    path('blog', include('blog.urls')),
     path('accounts/', include('accounts.urls')),
 ]
 ----

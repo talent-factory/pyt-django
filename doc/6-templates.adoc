@@ -1,4 +1,4 @@
-=== HTML5/CSS/Django Vorlagen (Templates)
+=== Django Vorlagen (Templates)
 include::locale/attributes-de.adoc[]
 :imagesdir: images/
 
