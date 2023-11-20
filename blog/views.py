@@ -1,7 +1,8 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
-from blog.models import Post, Comment
+
 from blog.forms import PostForm
+from blog.models import Post, Comment
 
 
 @login_required
@@ -19,10 +20,7 @@ def blog_detail(request, pk):
 @login_required
 def blog_index(request):
     posts = Post.objects.all()
-    context = {
-        "posts": posts,
-    }
-    return render(request, "blog/index.html", context)
+    return render(request, "blog/index.html", {"posts": posts})
 
 
 @login_required
