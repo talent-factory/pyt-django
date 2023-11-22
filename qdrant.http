@@ -1,0 +1,7 @@
+GET http://localhost:6333/collections/test_collection
+Accept: application/json
+
+{
+    "api-key": "s3-pkgPYs86v8IPhgNgeYGZSCaHVViBNSZeZaowbviEA9utqY4UA4A"
+}
+###
