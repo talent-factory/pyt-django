@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Post, Comment
+from .models import Category, Post, Comment, Subscription
 
 
 @admin.register(Category)
@@ -23,3 +23,8 @@ class CommentAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_on'
     ordering = ['-created_on']
     search_fields = ['body']
+
+
+@admin.register(Subscription)
+class SubscriptionAdmin(admin.ModelAdmin):
+    list_display = ['user']

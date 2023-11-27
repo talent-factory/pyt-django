@@ -1,8 +1,10 @@
 from datetime import timezone
 
-from django.conf import settings
 from django.contrib.auth.models import User
+from django.core.mail import send_mail
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from django.utils import timezone
 
 
@@ -47,3 +49,12 @@ class Subscription(models.Model):
 
     def __str__(self):
         return f"{self.user.username} Abonnement"
+
+
+@receiver(post_save, sender=Post)
+def send_new_post_notification(instance, created, **kwargs):
+    if created:
+        subject = f"Neuer Blogpost: {instance}"
+        message = f"Lese den neuen Blogpost hier: {instance}"
+        recipients = Subscription.objects.all().values_list('user__email', flat=True)
+        send_mail(subject, message, 'info@talent-factory.ch', recipients)
