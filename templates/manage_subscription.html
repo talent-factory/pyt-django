@@ -1,0 +1,19 @@
+<!-- manage_subscription.html -->
+{% extends 'base.html' %}
+
+{% block title %}
+    <h2>Abonnementverwaltung</h2>
+{% endblock title %}
+
+{% block content %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {% if subscription.is_subscribed %}
+            <button type="submit">Abonnements deaktivieren</button>
+        {% else %}
+            <button type="submit">Abonnements aktivieren</button>
+        {% endif %}
+    </form>
+
+{% endblock %}

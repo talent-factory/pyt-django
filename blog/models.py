@@ -1,8 +1,9 @@
 from datetime import timezone
 
+from django.conf import settings
+from django.contrib.auth.models import User
 from django.db import models
 from django.utils import timezone
-from django.contrib.auth.models import User
 
 
 class Category(models.Model):
@@ -38,3 +39,11 @@ class Comment(models.Model):
     body = models.TextField()
     created_on = models.DateTimeField(auto_now_add=True)
     post = models.ForeignKey("Post", on_delete=models.CASCADE)
+
+
+class Subscription(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    is_subscribed = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.user.username} Abonnement"

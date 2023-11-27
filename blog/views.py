@@ -1,9 +1,9 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 
 from blog.forms import PostForm
-from blog.models import Post, Comment
-
+from blog.models import Post, Comment, Subscription
 
 @login_required
 def blog_detail(request, pk):
@@ -60,3 +60,15 @@ def post_edit(request, pk):
     else:
         form = PostForm(instance=post)
     return render(request, 'blog/post_edit.html', {'form': form})
+
+
+@login_required
+def manage_subscription(request):
+    subscription, created = Subscription.objects.get_or_create(user=request.user)
+    if request.method == 'POST':
+        subscription.is_subscribed = not subscription.is_subscribed
+        subscription.save()
+        return redirect(reverse('blog:index'))  # oder wo auch immer Sie den Benutzer hinleiten möchten
+
+    context = {'subscription': subscription}
+    return render(request, 'manage_subscription.html', context)

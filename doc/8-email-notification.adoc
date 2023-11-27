@@ -1,0 +1,131 @@
+=== E-Mail Benachrichtigung
+include::locale/attributes-de.adoc[]
+:imagesdir: images/
+
+In diesem Abschnitt wollen wir unsere Anwendung um eine E-Mail
+Benachrichtigung erweitern.
+Der Anwender soll per E-Mail benachrichtigt werden, wenn neue Posts
+veröffentlicht werden oder wenn es Aktualisierungen zu Beiträgen gibt,
+die er kommentiert hat. Hierzu verwenden wir Django's eingebaute
+E-Mail-Funktionalität.
+
+Um ein E-Mail-Benachrichtigungssystem in einer Django-Anwendung zu
+implementieren, müssen wir eine Reihe von Schritten durchführen:
+
+1. Konfigurieren der E-Mail-Einstellungen in `settings.py`,
+um einen E-Mail-Server anzugeben.
+
+2. Erstellen der Funktion, die beim Veröffentlichen eines neuen
+Blogposts ausgelöst wird und eine E-Mail an abonnierte Benutzer sendet.
+
+3. Hinzufügen eines _Modells_, um die E-Mail-Abonnements für Benutzer
+zu verwalten.
+
+4. Erstellen der Logik für das Abonnieren und die Verwaltung von
+E-Mail-Benachrichtigungseinstellungen für die Benutzer.
+
+
+==== 1. Konfigurieren der E-Mail-Einstellungen
+
+[source,python]
+----
+# settings.py
+
+# E-Mail-Einstellungen (Beispiel mit Gmail)
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_HOST_USER = 'deine-email@gmail.com'  # Ihre E-Mail
+EMAIL_HOST_PASSWORD = 'dein-passwort'      # Ihr Passwort
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+----
+
+Bitte beachte, dass die E-Mail-Host-Daten in einer Produktionsumgebung
+nicht im Klartext gespeichert werden sollten. Stattdessen sollten
+Umgebungsvariablen oder Django's `django-environ` Paket zum sicheren
+Speichern von Konfigurationsdaten verwenden.
+
+==== 2. Erstellen Funkton zum Auslösen der E-Mails
+
+[source, python]
+----
+# signals.py
+
+from django.core.mail import send_mail
+from django.dispatch import receiver
+from django.db.models.signals import post_save
+from django.urls import reverse
+
+from .models import BlogPost, Subscription
+
+@receiver(post_save, sender=BlogPost)
+def send_new_post_notification(sender, instance, created, **kwargs):
+    if created:
+        subject = f"Neuer Blogpost: {instance.title}"
+        message = f"Lese den neuen Blogpost hier: {instance.get_absolute_url()}"
+        recipients = Subscription.objects.all().values_list('user__email', flat=True)
+        send_mail(subject, message, 'deine-email@gmail.com', recipients)
+----
+
+==== 3. Erstellen des Abonnementmodells
+
+[source, python]
+----
+# models.py
+
+from django.conf import settings
+from django.db import models
+
+class Subscription(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    is_subscribed = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.user.username} Abonnement"
+----
+
+==== 4. Erstellen der Abonnementverwaltung
+
+[source, python]
+----
+# views.py
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect
+from django.urls import reverse
+from .models import Subscription
+
+@login_required
+def manage_subscription(request):
+    subscription, created = Subscription.objects.get_or_create(user=request.user)
+    if request.method == 'POST':
+        subscription.is_subscribed = not subscription.is_subscribed
+        subscription.save()
+        return redirect(reverse('blog:index'))  # oder wo auch immer Sie den Benutzer hinleiten möchten
+
+    context = {'subscription': subscription}
+    return render(request, 'manage_subscription.html', context)
+----
+
+==== 5. Erstellen der Vorlage für die Verwaltung von Abonnements
+
+[source, html]
+----
+<!-- manage_subscription.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Abonnementverwaltung</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {% if subscription.is_subscribed %}
+        <button type="submit">Abonnements deaktivieren</button>
+    {% else %}
+        <button type="submit">Abonnements aktivieren</button>
+    {% endif %}
+</form>
+
+{% endblock %}
+----
+

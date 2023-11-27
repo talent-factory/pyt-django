@@ -19,3 +19,5 @@ include::4-django-admin.adoc[]
 include::5-django-orm.adoc[]
 include::6-templates.adoc[]
 include::7-register-login.adoc[]
+include::8-email-notification.adoc[]
+
