@@ -1,7 +1,10 @@
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.models import User
 from django.shortcuts import render, redirect
+from django_tables2 import SingleTableView
 
 from .forms import SignUpForm, LoginForm
+from .tables import UserTable
 
 
 def register(request):
@@ -29,7 +32,8 @@ def user_login(request):
             login(request, user)
             return redirect('blog_index')
         else:
-            return render(request, 'accounts/login.html', {'form': form, 'error': 'Falscher Benutzername oder Passwort'})
+            return render(request, 'accounts/login.html',
+                          {'form': form, 'error': 'Falscher Benutzername oder Passwort'})
     else:
         form = LoginForm()
         return render(request, 'accounts/login.html', {'form': form})
@@ -38,3 +42,14 @@ def user_login(request):
 def user_logout(request):
     logout(request)
     return redirect('login')
+
+
+def list_users(request):
+    users = UserTable(User.objects.all())
+    return render(request, 'accounts/list_users.html', {'users': users})
+
+
+class UserListView(SingleTableView):
+    model = User
+    table_class = UserTable
+    template_name = 'accounts/list_users.html'
