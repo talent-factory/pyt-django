@@ -49,4 +49,5 @@ class UserListView(ExportMixin, SingleTableView):
     model = User
     table_class = UserTable
     template_name = 'accounts/list_users.html'
+    table_data = User.objects.filter(is_active=True)
     export_name = 'users'
