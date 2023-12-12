@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% load render_table from django_tables2 %}
+
+{% block title %}
+    <h2>{% trans "Benutzer" %}</h2>
+{% endblock title %}
+
+{% block content %}
+    <h3>{% trans "Liste aller Benutzer" %}</h3>
+
+    <a href="?_export=csv">CSV Export</a>
+
+    <div id="tabel-module" class="mt-5">
+        {% render_table table %}
+    </div>
+
+{% endblock content %}
