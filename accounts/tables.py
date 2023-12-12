@@ -9,3 +9,4 @@ class UserTable(tables.Table):
         template_name = 'django_tables2/bootstrap4.html'
         fields = ("username", "first_name", "last_name", "email")
         order_by = 'username'
+        per_page = 10
