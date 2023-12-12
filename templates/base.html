@@ -1,3 +1,4 @@
+{% load i18n %}
 {% load bootstrap4 %}
 {% load static %}
 
@@ -38,19 +39,19 @@
                 </li>
                 <li class="nav-item">
                     {% if user.is_authenticated %}
-                        <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+                        <a class="nav-link" href="{% url 'logout' %}">{% trans "Abmelden" %}</a>
                     {% else %}
-                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                        <a class="nav-link" href="{% url 'login' %}">{% trans "Anmelden" %}</a>
                     {% endif %}
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'register' %}">Register</a>
+                    <a class="nav-link" href="{% url 'register' %}">{% trans "Registrieren" %}</a>
                 </li>
             </ul>
             {% if user.is_authenticated and user.is_superuser %}
-                <a class="nav-link" href="{% url 'admin:index' %}">Admin Dashboard</a>
+                <a class="nav-link" href="{% url 'admin:index' %}">{% trans "Verwaltungs-Dashboard" %}</a>
             {% else %}
-                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Admin Dashboard</a>
+                <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">{% trans "Verwaltungs-Dashboard" %}</a>
             {% endif %}
         </div>
     </nav>
