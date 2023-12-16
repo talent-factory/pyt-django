@@ -1,0 +1,17 @@
+<!-- blog/templates/blog/index.html -->
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    <h2>{% trans "Hochladen von Sensordaten" %}</h2>
+{% endblock title %}
+
+{% block content %}
+
+    <form action="{% url 'upload_and_visualize' %}" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form }}
+        <button type="submit">{% trans "Hochladen" %}</button>
+    </form>
+
+{% endblock content %}

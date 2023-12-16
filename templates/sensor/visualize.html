@@ -1,0 +1,15 @@
+<!-- blog/templates/blog/index.html -->
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}
+    <h2>{% trans "Visualisierungen" %}</h2>
+{% endblock title %}
+
+{% block content %}
+
+    {% for image_url in image_urls %}
+        <img src="{{ image_url }}" alt="Sensor Daten">
+    {% endfor %}
+
+{% endblock content %}
