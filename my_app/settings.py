@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     # Add my apps here.
     'accounts',
     'blog',
+    'sensor'
 ]
 
 MIDDLEWARE = [
