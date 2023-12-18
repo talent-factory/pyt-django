@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
+# noinspection DuplicatedCode
 def read_sensor_data(file_path):
     # Ein Dictionary, um die Daten für jeden Sensor zu speichern
     data = {}
