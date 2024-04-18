@@ -50,7 +50,7 @@ def read_sensor_data(file_path):
 if __name__ == "__main__":
 
     # Pfad zur Datei mit den Sensordaten
-    path_to_file = 'sensor/test/data_file.sgn'
+    path_to_file = 'test/data_file.sgn'
 
     sensor_data = read_sensor_data(path_to_file)
 

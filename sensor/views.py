@@ -106,7 +106,6 @@ def upload_and_visualize(request):
         form = UploadFileForm(request.POST, request.FILES)
         if form.is_valid():
             image_urls = handle_uploaded_file(request.FILES['file'])
-            print(image_urls)
             return render(request, 'sensor/visualize.html', {'image_urls': image_urls})
     else:
         form = UploadFileForm()

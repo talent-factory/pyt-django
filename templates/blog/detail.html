@@ -13,4 +13,18 @@
         {% endfor %}
     </small>
     <p>{{ post.body | linebreaks }}</p>
+
+    <h2>PDF-Ansicht (object)</h2>
+
+    <div class="pdf-container">
+{#        <object data="/media/document.pdf" type="application/pdf" width="100%" height="600px">#}
+{#            <p>Ihr Browser unterstützt keine PDFs. <a href="/media/document.pdf">PDF herunterladen</a>.</p>#}
+{#        </object>#}
+
+            <iframe src="/media/document.pdf"  width="100%" height="600px">
+
+            </iframe>
+    </div>
+
+
 {% endblock content %}
